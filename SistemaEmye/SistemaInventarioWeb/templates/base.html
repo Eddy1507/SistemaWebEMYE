@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+
+<title>INVENTARIO EMYE</title>
+
+
+<!-- Bootstrap -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<!-- Bootstrap Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+<!-- DataTables -->
+
+<link rel="stylesheet"
+href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+
+
+<!-- DataTables Responsive -->
+
+<link rel="stylesheet"
+href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+
+
+
+<!-- Select2 -->
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+
+
+
+<!-- CSS propio -->
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}?v=5">
+
+
+
+<style>
+
+
+html,body{
+
+    width:100%;
+
+    max-width:100%;
+
+    overflow-x:hidden;
+
+}
+
+
+
+.layout{
+
+    width:100%;
+
+}
+
+
+
+.contenido{
+
+    min-width:0;
+
+}
+
+
+
+.table-responsive{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    -webkit-overflow-scrolling:touch;
+
+}
+
+
+
+.table-responsive table{
+
+    min-width:700px;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="layout">
+
+
+
+<!-- =========================
+     SIDEBAR PC
+========================= -->
+
+
+<div class="sidebar">
+
+
+
+<div class="text-center mt-3">
+
+
+{% if empresa and empresa.logo %}
+
+<img
+src="{{ url_for('static', filename=empresa.logo) }}"
+class="logo-empresa">
+
+
+{% endif %}
+
+
+
+<h4 class="text-white">
+
+{% if empresa %}
+
+{{ empresa.nombre }}
+
+{% else %}
+
+EMYE CUU
+
+{% endif %}
+
+</h4>
+
+
+</div>
+
+
+
+<hr>
+
+
+
+
+<a href="/">
+<i class="bi bi-speedometer2"></i>
+Menu
+</a>
+
+
+
+<a href="/productos">
+<i class="bi bi-box-seam"></i>
+Productos
+</a>
+
+
+
+<a href="/ventas">
+<i class="bi bi-cart"></i>
+Ventas
+</a>
+
+
+
+<a href="/compras">
+<i class="bi bi-truck"></i>
+Compras
+</a>
+
+
+
+<a href="/clientes">
+<i class="bi bi-people"></i>
+Clientes
+</a>
+
+
+
+<a href="/proveedores">
+<i class="bi bi-building"></i>
+Proveedores
+</a>
+
+
+
+<a href="/kardex">
+<i class="bi bi-clock-history"></i>
+Kardex
+</a>
+
+
+
+<a href="/reportes">
+<i class="bi bi-bar-chart"></i>
+Reportes
+</a>
+
+
+
+<a href="/ganancias">
+
+<i class="bi bi-cash-coin"></i>
+
+Ganancias
+
+</a>
+
+
+
+<a href="/empresa">
+
+<i class="bi bi-building-gear"></i>
+
+Empresa
+
+</a>
+
+
+
+<a href="/respaldo">
+
+<i class="bi bi-database-check"></i>
+
+Copia de seguridad
+
+</a>
+
+
+
+<a href="/restaurar">
+
+<i class="bi bi-arrow-counterclockwise"></i>
+
+Restaurar respaldo
+
+</a>
+
+
+</div>
+
+<!-- =========================
+     MENU MOVIL
+========================= -->
+
+
+<div class="offcanvas offcanvas-start bg-dark text-white"
+id="menuMovil"
+tabindex="-1">
+
+
+<div class="offcanvas-header">
+
+
+<h5>
+
+INVENTARIO EMYE
+
+</h5>
+
+
+
+<button type="button"
+class="btn-close btn-close-white"
+data-bs-dismiss="offcanvas">
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="offcanvas-body">
+
+
+
+<a href="/" class="menu-movil">
+
+<i class="bi bi-speedometer2"></i>
+
+Menu
+
+</a>
+
+
+
+<a href="/productos" class="menu-movil">
+
+<i class="bi bi-box-seam"></i>
+
+Productos
+
+</a>
+
+
+
+<a href="/ventas" class="menu-movil">
+
+<i class="bi bi-cart"></i>
+
+Ventas
+
+</a>
+
+
+
+<a href="/compras" class="menu-movil">
+
+<i class="bi bi-truck"></i>
+
+Compras
+
+</a>
+
+
+
+<a href="/clientes" class="menu-movil">
+
+<i class="bi bi-people"></i>
+
+Clientes
+
+</a>
+
+
+
+<a href="/proveedores" class="menu-movil">
+
+<i class="bi bi-building"></i>
+
+Proveedores
+
+</a>
+
+
+
+<a href="/kardex" class="menu-movil">
+
+<i class="bi bi-clock-history"></i>
+
+Kardex
+
+</a>
+
+
+
+<a href="/reportes" class="menu-movil">
+
+<i class="bi bi-bar-chart"></i>
+
+Reportes
+
+</a>
+
+
+
+<a href="/ganancias" class="menu-movil">
+
+<i class="bi bi-cash-coin"></i>
+
+Ganancias
+
+</a>
+
+
+
+<a href="/empresa" class="menu-movil">
+
+<i class="bi bi-building-gear"></i>
+
+Empresa
+
+</a>
+
+
+
+<a href="/respaldo" class="menu-movil">
+
+<i class="bi bi-database-check"></i>
+
+Copia de seguridad
+
+</a>
+
+
+
+<a href="/restaurar" class="menu-movil">
+
+<i class="bi bi-arrow-counterclockwise"></i>
+
+Restaurar respaldo
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- =========================
+     CONTENIDO PRINCIPAL
+========================= -->
+
+
+<div class="contenido">
+
+
+
+<nav class="navbar bg-white shadow-sm mb-4">
+
+
+<div class="container-fluid">
+
+
+
+<button class="btn btn-dark d-md-none"
+type="button"
+data-bs-toggle="offcanvas"
+data-bs-target="#menuMovil">
+
+
+<i class="bi bi-list"></i>
+
+
+</button>
+
+
+
+
+<span class="navbar-brand">
+
+INVENTARIO EMYE
+
+</span>
+
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<!-- MENSAJES DEL SISTEMA -->
+
+
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+
+
+{% if mensajes %}
+
+
+{% for categoria, mensaje in mensajes %}
+
+
+<div class="alert alert-{{ categoria }} alert-dismissible fade show">
+
+
+{{ mensaje }}
+
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="alert">
+
+</button>
+
+
+</div>
+
+
+{% endfor %}
+
+
+{% endif %}
+
+
+{% endwith %}
+
+
+
+
+
+
+
+{% block contenido %}
+
+{% endblock %}
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- DataTables -->
+
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+
+
+<!-- DataTables Responsive -->
+
+
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
+
+
+<!-- Select2 -->
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+
+<!-- Chart -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+
+
+<script>
+
+
+$(document).ready(function(){
+
+
+
+    $('.tabla').DataTable({
+
+
+        responsive:true,
+
+
+        autoWidth:false,
+
+
+        scrollX:true,
+
+
+        language:{
+
+
+            search:"Buscar:",
+
+
+            lengthMenu:"Mostrar _MENU_ registros",
+
+
+            info:"Mostrando _START_ a _END_ de _TOTAL_ registros",
+
+
+            zeroRecords:"No se encontraron registros",
+
+
+            paginate:{
+
+
+                first:"Primero",
+
+
+                last:"Último",
+
+
+                next:"Siguiente",
+
+
+                previous:"Anterior"
+
+
+            }
+
+
+        }
+
+
+
+    });
+
+
+
+});
+
+
+
+</script>
+
+
+
+
+
+
+{% block scripts %}
+
+{% endblock %}
+
+
+
+
+
+</body>
+
+
+</html>
